@@ -1,0 +1,23 @@
+name: Test the scam comment rules
+
+on:
+  pull_request:
+    paths:
+      - .github/scripts/scam-comments.js
+      - .github/workflows/scam-comments*.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/scam-comments.js
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/scam-comments.js

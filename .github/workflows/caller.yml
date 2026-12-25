@@ -1,0 +1,17 @@
+name: Caller
+
+# Hides a comment that tells people to run malware. The rules are in FAForever/.github, .github/scripts/scam-comments.js
+
+on:
+  issue_comment: # on pull requests too
+    types: [created, edited]
+
+permissions: {}
+
+jobs:
+  hide:
+    permissions:
+      contents: read
+      issues: write # hides the comment
+      pull-requests: write # the same, on a pull request
+    uses: M3RT1N99/faf-dot-github/.github/workflows/scam-comments.yml@probe
